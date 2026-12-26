@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { CheckCircle, Upload, FileText } from "lucide-react";
+import { FaCheckCircle, FaUpload, FaFileAlt } from "react-icons/fa";
 
 function ResumeReview() {
   const fileInputRef = useRef(null);
@@ -47,7 +47,7 @@ function ResumeReview() {
     <div className="w-full rounded-3xl bg-gradient-to-r from-[#0d1237] via-[#16194f] to-[#28105e] px-6 py-8 md:px-10 md:py-10 text-white shadow-xl mt-8">
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
         
-        {/* Left */}
+       
         <div className="flex-1 w-full">
           <h2 className="text-2xl md:text-3xl font-bold mb-3">
             AI-Powered Resume Review
@@ -59,9 +59,9 @@ function ResumeReview() {
 
           <button
             onClick={handleUploadClick}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-3 text-sm font-semibold hover:scale-[1.02] transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-3 text-sm font-semibold hover:scale-[1.02] transition cursor-pointer"
           >
-            <Upload size={18} />
+            <FaUpload size={16} />
             Upload Resume
           </button>
 
@@ -75,13 +75,13 @@ function ResumeReview() {
 
           {resumeFile && (
             <div className="mt-4 flex items-center gap-2 text-sm text-gray-200 bg-white/10 px-4 py-2 rounded-xl w-fit">
-              <FileText size={16} />
+              <FaFileAlt size={16} />
               <span className="truncate max-w-[250px]">{resumeFile.name}</span>
             </div>
           )}
         </div>
 
-        {/* Center */}
+        
         <div className="flex items-center justify-center">
           <div
             className="relative h-36 w-36 rounded-full flex items-center justify-center"
@@ -105,7 +105,7 @@ function ResumeReview() {
           </div>
         </div>
 
-        {/* Right */}
+  
         <div className="flex-1 w-full max-w-xs">
           <div className="space-y-4">
             {checks.map((item, index) => (
@@ -117,7 +117,7 @@ function ResumeReview() {
                       : "bg-red-500/20 text-red-400"
                   }`}
                 >
-                  <CheckCircle size={16} />
+                  <FaCheckCircle size={15} />
                 </div>
                 <span className="text-sm md:text-base text-gray-100">
                   {item.label}
